@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+    <title>ExamForge - Academic Exam Paper Organizer</title>
+    <meta name="description" content="Plateforme universitaire complète : organisation d'épreuves d'examens, correction pédagogique multimodale par IA, cours de référence par matière et tuteur intelligent persistant." />
+    
+    <!-- PWA & Mobile Web Capabilities -->
+    <meta name="theme-color" content="#ea580c" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="ExamForge" />
+    <meta name="application-name" content="ExamForge" />
+    <meta name="msapplication-TileColor" content="#ea580c" />
+
+    <!-- Open Graph & Twitter -->
+    <meta property="og:title" content="ExamForge - Academic Exam Paper Organizer" />
+    <meta property="og:description" content="Plateforme universitaire complète : organisation d'épreuves d'examens, correction pédagogique multimodale par IA, cours de référence par matière et tuteur intelligent persistant." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Icons & Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="alternate icon" href="/favicon.ico" />
+
+    <!-- Neutralize Vite HMR WebSocket in AI Studio iFrame where HMR is disabled -->
+    <script>
+      (function() {
+        if (typeof window !== 'undefined' && typeof window.WebSocket === 'function') {
+          const OriginalWebSocket = window.WebSocket;
+          class ViteHmrMockSocket extends EventTarget {
+            constructor(url, protocols) {
+              super();
+              this.url = String(url || '');
+              this.protocols = protocols;
+              this.readyState = 1; // WebSocket.OPEN
+              this.CONNECTING = 0;
+              this.OPEN = 1;
+              this.CLOSING = 2;
+              this.CLOSED = 3;
+              this.binaryType = 'blob';
+              this.bufferedAmount = 0;
+              this.extensions = '';
+              this.protocol = Array.isArray(protocols) ? (protocols[0] || 'vite-hmr') : (protocols || 'vite-hmr');
+              setTimeout(() => {
+                const openEvent = new Event('open');
+                this.dispatchEvent(openEvent);
+                if (typeof this.onopen === 'function') this.onopen(openEvent);
+              }, 10);
+            }
+            send() {}
+            close() {
+              this.readyState = 3;
+              const closeEvent = new Event('close');
+              this.dispatchEvent(closeEvent);
+              if (typeof this.onclose === 'function') this.onclose(closeEvent);
+            }
+          }
+
+          function PatchedWebSocket(url, protocols) {
+            const protoStr = Array.isArray(protocols) ? protocols.join(',') : String(protocols || '');
+            const urlStr = String(url || '');
+            const isViteSocket = (
+              protoStr.includes('vite-hmr') ||
+              protoStr.includes('vite-ping') ||
+              urlStr.includes('/@vite') ||
+              urlStr.includes('vite-hmr') ||
+              urlStr.includes(':24678')
+            );
+            if (isViteSocket) {
+              return new ViteHmrMockSocket(url, protocols);
+            }
+            return new OriginalWebSocket(url, protocols);
+          }
+
+          PatchedWebSocket.CONNECTING = 0;
+          PatchedWebSocket.OPEN = 1;
+          PatchedWebSocket.CLOSING = 2;
+          PatchedWebSocket.CLOSED = 3;
+          PatchedWebSocket.prototype = OriginalWebSocket.prototype;
+
+          window.WebSocket = PatchedWebSocket;
+          if (typeof globalThis !== 'undefined') {
+            globalThis.WebSocket = PatchedWebSocket;
+          }
+
+          window.addEventListener('error', function(event) {
+            if (
+              event?.message?.includes('WebSocket') ||
+              event?.filename?.includes('@vite/client') ||
+              (event?.error && String(event.error).includes('WebSocket'))
+            ) {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+            }
+          }, true);
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-slate-50 antialiased selection:bg-orange-100 selection:text-orange-900">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

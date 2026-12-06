@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ea580c"/>
+      <stop offset="40%" stop-color="#e11d48"/>
+      <stop offset="80%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Background rounded squircle -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+
+  <!-- Subtle glow inner circle -->
+  <circle cx="256" cy="256" r="210" fill="none" stroke="#ffffff" stroke-opacity="0.15" stroke-width="4"/>
+
+  <!-- Main Card Floating -->
+  <g filter="url(#shadow)">
+    <!-- Document 1 (background tilt) -->
+    <rect x="150" y="110" width="220" height="280" rx="20" fill="#ffffff" fill-opacity="0.75" transform="rotate(-6 260 250)"/>
+    
+    <!-- Document 2 (foreground) -->
+    <rect x="146" y="116" width="220" height="280" rx="20" fill="url(#cardGrad)"/>
+    
+    <!-- Document Header & Lines -->
+    <rect x="176" y="150" width="70" height="12" rx="6" fill="#f97316"/>
+    <rect x="176" y="174" width="160" height="8" rx="4" fill="#cbd5e1"/>
+    <rect x="176" y="194" width="140" height="8" rx="4" fill="#cbd5e1"/>
+    <rect x="176" y="214" width="150" height="8" rx="4" fill="#cbd5e1"/>
+
+    <!-- Central Stamp / Badge -->
+    <circle cx="256" cy="285" r="42" fill="#059669"/>
+    <!-- Checkmark & Compass -->
+    <path d="M242 284 L252 294 L272 274" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Graduation Cap Floating Top Right -->
+  <g transform="translate(310, 80) scale(0.9)" filter="url(#shadow)">
+    <path d="M60 20 L115 48 L60 76 L5 48 Z" fill="#1e293b"/>
+    <path d="M25 60 L25 90 Q60 112 95 90 L95 60" fill="none" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+    <path d="M105 52 L116 85" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="116" cy="88" r="5" fill="#f59e0b"/>
+  </g>
+
+  <!-- Title Bottom Text -->
+  <text x="256" y="446" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="34" fill="#ffffff" text-anchor="middle" letter-spacing="1">
+    EXAMFORGE
+  </text>
+</svg>

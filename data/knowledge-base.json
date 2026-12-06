@@ -1,0 +1,121 @@
+[
+  {
+    "id": "subj_math",
+    "name": "Mathématiques & Analyse",
+    "code": "MATH-101",
+    "color": "indigo",
+    "description": "Calcul infinitésimal, développements limités, théorème de la bijection, calcul intégral et probabilités continues.",
+    "createdAt": "2026-11-30T09:25:36.437Z",
+    "documentsCount": 2,
+    "documents": [
+      {
+        "id": "doc_math_1",
+        "subjectId": "subj_math",
+        "name": "Chapitre 1 : Analyse Locale & Développements Limités",
+        "originalName": "Ch1_Developpements_Limites.pdf",
+        "fileType": "pdf",
+        "uploadedAt": "2026-11-23T09:25:36.437Z",
+        "size": 245000,
+        "pageCount": 14,
+        "summary": "Formules de Taylor-Young, développements limités usuels au voisinage de 0 (sin(u) = u - u^3/6 + o(u^3), exp(u) = 1 + u + u^2/2), méthode de calcul de limites indéterminées et asymptotes.",
+        "keyConcepts": [
+          "Taylor-Young",
+          "Développement Limité",
+          "Équivalents usuels",
+          "Calcul de limites",
+          "Ordre prépondérant"
+        ],
+        "extractedText": "COURS D'ANALYSE - CHAPITRE 1 : DÉVELOPPEMENTS LIMITÉS\n1. Définition : Soit f une fonction définie au voisinage de 0. f admet un DL d'ordre n au voisinage de 0 s'il existe un polynôme P_n de degré <= n tel que f(x) = P_n(x) + o(x^n).\n2. Développements usuels en 0 :\n- sin(x) = x - x^3/6 + x^5/120 + o(x^5)\n- cos(x) = 1 - x^2/2 + x^4/24 + o(x^4)\n- exp(x) = 1 + x + x^2/2 + x^3/6 + o(x^3)\n- ln(1+x) = x - x^2/2 + x^3/3 - x^4/4 + o(x^4)\n- 1/(1-x) = 1 + x + x^2 + x^3 + o(x^3)\n3. Règle fondamentale : Pour calculer une limite de forme (f(x) - g(x)) / x^n, il est impératif de pousser le développement limité jusqu'à l'ordre n du dénominateur. Ne jamais soustraire d'équivalents."
+      },
+      {
+        "id": "doc_math_2",
+        "subjectId": "subj_math",
+        "name": "Chapitre 4 : Probabilités Continues & Loi Normale",
+        "originalName": "Ch4_Lois_Normales_Centrees.docx",
+        "fileType": "docx",
+        "uploadedAt": "2026-11-26T09:25:36.437Z",
+        "size": 182000,
+        "pageCount": 10,
+        "summary": "Loi normale générale N(μ, σ^2), théorème central limite, transformation centrée réduite Z = (X - μ) / σ, utilisation de la table normale standard Phi(z) et calculs de probabilités P(X > k).",
+        "keyConcepts": [
+          "Loi Normale",
+          "Variable centrée réduite Z",
+          "Espérance μ",
+          "Écart-type σ",
+          "Table de Gauss"
+        ],
+        "extractedText": "COURS DE PROBABILITÉS - CHAPITRE 4 : LOI NORMALE & CENTRAGE-RÉDUCTION\n1. Transformation de Gauss :\nSi X suit la loi normale N(μ, σ^2), alors la variable aléatoire Z définie par :\nZ = (X - μ) / σ\nsuit la loi normale standard N(0, 1).\n2. Calcul des probabilités :\nPour tout réel k :\nP(X <= k) = P(Z <= (k - μ) / σ) = Phi((k - μ) / σ)\nP(X > k) = 1 - P(X <= k) = 1 - Phi((k - μ) / σ)\n3. Exemple canonique d'application :\nPour μ = 140 000 et σ = 6 000, la probabilité P(X > 152 000) s'obtient avec :\nZ = (152 000 - 140 000) / 6 000 = 12 000 / 6 000 = 2.00\nD'où P(X > 152 000) = 1 - Phi(2.00) = 1 - 0.9772 = 0.0228 (soit 2.28%)."
+      }
+    ]
+  },
+  {
+    "id": "subj_droit",
+    "name": "Droit Civil & Obligations",
+    "code": "DRT-201",
+    "color": "emerald",
+    "description": "Théorie générale du contrat, responsabilité civile extracontractuelle, préjudice, faute, causalité et syllogisme juridique.",
+    "createdAt": "2026-11-30T09:25:36.437Z",
+    "documentsCount": 1,
+    "documents": [
+      {
+        "id": "doc_droit_1",
+        "subjectId": "subj_droit",
+        "name": "Méthodologie du Cas Pratique & Responsabilité Civile",
+        "originalName": "Methodologie_Cas_Pratique_Droit.pdf",
+        "fileType": "pdf",
+        "uploadedAt": "2026-11-25T09:25:36.437Z",
+        "size": 310000,
+        "pageCount": 18,
+        "summary": "Architecture du syllogisme juridique (Majeure, Mineure, Conclusion), conditions de la responsabilité extracontractuelle (Art. 1240 du Code civil) : faute, préjudice direct et certain, lien de causalité.",
+        "keyConcepts": [
+          "Syllogisme juridique",
+          "Article 1240 C. civ.",
+          "Faute",
+          "Préjudice certain",
+          "Lien de causalité"
+        ],
+        "extractedText": "DROIT DES OBLIGATIONS - MÉTHODOLOGIE DU CAS PRATIQUE\n1. Le Syllogisme Juridique en 3 étapes :\n- Majeure : Règle de droit générale et abstraite (textes légaux, arrêts de principe de la Cour de cassation).\n- Mineure : Qualification juridique rigoureuse des faits de l'espèce.\n- Conclusion : Application de la règle aux faits pour apporter une réponse juridique précise.\n2. Responsabilité Extracontractuelle (ex-Art. 1382, auj. Art. 1240 C. civ.) :\n\"Tout fait quelconque de l'homme, qui cause à autrui un dommage, oblige celui par la faute duquel il est arrivé, à le réparer.\"\nTrois conditions cumulatives exigées par la jurisprudence :\n1) Une faute (élément matériel et illicéité).\n2) Un préjudice (certain, direct, légitime).\n3) Un lien de causalité direct et certain entre la faute et le dommage."
+      }
+    ]
+  },
+  {
+    "id": "subj_phys",
+    "name": "Physique & Électromagnétisme",
+    "code": "PHYS-301",
+    "color": "blue",
+    "description": "Électrostatique, théorème de Gauss, équations de Maxwell, potentiels et induction électromagnétique.",
+    "createdAt": "2026-11-30T09:25:36.437Z",
+    "documentsCount": 1,
+    "documents": [
+      {
+        "id": "doc_phys_1",
+        "subjectId": "subj_phys",
+        "name": "Électrostatique Vectorielle & Théorème de Gauss",
+        "originalName": "Electrostatique_Theoreme_Gauss.pdf",
+        "fileType": "pdf",
+        "uploadedAt": "2026-11-24T09:25:36.437Z",
+        "size": 290000,
+        "pageCount": 12,
+        "summary": "Étude des symétries et invariances d'une distribution de charges, choix de la surface fermée de Gauss, calcul du flux électrostatique Phi = Q_int / epsilon_0 et continuité du champ.",
+        "keyConcepts": [
+          "Théorème de Gauss",
+          "Invariance par rotation",
+          "Symétrie sphérique",
+          "Densité volumique de charge rho",
+          "Continuité de E"
+        ],
+        "extractedText": "ÉLECTROMAGNÉTISME - THÉORÈME DE GAUSS\n1. Énoncé : Le flux sortant du champ électrostatique E à travers une surface fermée S est égal à la charge totale intérieure divisée par la permittivité du vide :\nFlux Phi = intégrale fermée de E . dS = Q_interieure / epsilon_0\n2. Méthodologie en 4 temps :\n1) Analyse des symétries et invariances pour déterminer la direction de E et les variables d'espace dont dépend sa norme.\n2) Choix d'une surface fermée de Gauss adaptée à la géométrie (sphère concentrique, cylindre de Gauss).\n3) Calcul du flux sortant : Phi = E(r) * Surface(S).\n4) Calcul de la charge intérieure Q_int et égalisation pour déduire l'expression analytique de E(r)."
+      }
+    ]
+  },
+  {
+    "id": "subj_1796032668814_qfxlz",
+    "name": "Test Temp UE",
+    "code": "TMP-999",
+    "description": "Test persistance",
+    "color": "indigo",
+    "createdAt": "2026-11-30T09:57:48.814Z",
+    "documentsCount": 0,
+    "documents": []
+  }
+]

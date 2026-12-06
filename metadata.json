@@ -1,0 +1,7 @@
+{
+  "name": "ExamForge - Academic Exam Paper Organizer",
+  "description": "Plateforme universitaire complète : organisation d'épreuves d'examens, correction pédagogique multimodale par IA, cours de référence par matière et tuteur intelligent persistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
